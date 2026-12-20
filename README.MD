@@ -22,8 +22,7 @@ The Python golden model (`model/golden_fft.py`) implements the exact same intege
 
 ## Results
 
-### SQNR vs bit width (golden model vs float64 FFT)
-![SQNR vs bits](results/sqnr_vs_bits.png)
+![SQNR vs bits](results/fft_evaluation.png)
 
 ## Run locally
 
