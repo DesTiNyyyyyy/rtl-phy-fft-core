@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install iverilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+
+      - name: Install Python deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate vectors
+        run: python model/generate_vectors.py
+
+      - name: Run SQNR evaluation and plot
+        env:
+          MPLBACKEND: Agg
+        run: python model/float_eval.py
+
+      - name: Run Python golden tests
+        run: python -m pytest -v
+
+      - name: Run cocotb RTL verification (bit-exact)
+        run: make -C tb
